@@ -227,5 +227,13 @@ footer a { color:var(--sand); }
   footer { padding:40px 20px 28px; }
 }
 @media (forced-colors:active) { .nav-hamburger span { background:ButtonText; } mark { forced-color-adjust:none; } .nav-logo { forced-color-adjust:none; background:var(--dusk); } } /* Windows contrast themes: keep the menu icon, highlighted words and logo visible */
+/* Visible email address with a Copy button, for visitors without an email app */
+.sr-only { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.email-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; font-size:15px; }
+.email-addr { overflow-wrap:anywhere; user-select:all; }
+.copy-btn { font:inherit; font-size:14px; font-weight:700; color:inherit; background:transparent; border:1px solid currentColor; padding:4px 12px; min-height:32px; min-width:76px; cursor:pointer; }
+.copy-btn:hover { text-decoration:underline; }
+.copy-btn[hidden] { display:none; }
+.consult-action .email-row { margin:12px 0 0; }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
 @media print { .site-nav, .nav-dropdown, footer, .skip, .download { display:none; } .page-head { margin:0; padding:0; background:none; } .page-body { padding:0; } }

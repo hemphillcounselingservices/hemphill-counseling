@@ -17,3 +17,27 @@
   });
   window.matchMedia('(min-width: 901px)').addEventListener('change', function (m) { if (m.matches) set(false); });
 })();
+
+// Copy buttons beside the email address, for visitors without an email app.
+(function () {
+  document.querySelectorAll('.email-row').forEach(function (row) {
+    var addr = row.querySelector('.email-addr');
+    var btn = row.querySelector('.copy-btn');
+    var word = row.querySelector('.copy-word');
+    var status = row.querySelector('[role="status"]');
+    var timer;
+    if (!navigator.clipboard) return;
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      navigator.clipboard.writeText(addr.textContent).then(function () {
+        word.textContent = 'Copied';
+        status.textContent = 'Email address copied';
+        clearTimeout(timer);
+        timer = setTimeout(function () { word.textContent = 'Copy'; status.textContent = ''; }, 3000);
+      }).catch(function () {
+        window.getSelection().selectAllChildren(addr);
+        status.textContent = 'Could not copy. The address is selected.';
+      });
+    });
+  });
+})();
