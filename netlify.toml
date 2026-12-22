@@ -25,3 +25,48 @@
   for = "/*.svg"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# The empty blog sends visitors home. Temporary (302) so it can come back.
+
+[[redirects]]
+  from = "/blog"
+  to = "/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/blog.html"
+  to = "/"
+  status = 302
+  force = true
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Internal working files stay in the repo but are not served to the public.
+
+[[redirects]]
+  from = "/HCS_Brand_Guidelines.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/HCS_Website_Handoff.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/git-workflow.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.claude/*"
+  to = "/404.html"
+  status = 404
+  force = true
